@@ -1,0 +1,28 @@
+[
+  {
+    "name": "rehearsalControl",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "action",
+        "revision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "hold",
+            "resume",
+            "takeover",
+            "end"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+]

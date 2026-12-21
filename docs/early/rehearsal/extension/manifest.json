@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "SOL Early • Voice call telemetry",
+  "version": "1.2.0",
+  "description": "Local call-state evidence for the SOL phone controller. No dialing, audio capture, messages or remote logging.",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://voice.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://voice.google.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": [
+        "peer.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://voice.google.com/*"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "observe.js"
+      ]
+    }
+  ]
+}

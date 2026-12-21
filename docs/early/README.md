@@ -1,5 +1,7 @@
 # SOL-37 Early | Phone assistant architecture
 
+[Offline rehearsal 0.1.0a2](rehearsal/README.md) includes a terminal demo, desktop controls and tests. The architecture below describes the larger system. A draft never places a call. Provider restrictions and live checks still apply.
+
 Early is a local voice assistant. The owner can ask about the system, rehearse a call, change voices or explicitly control playback. Early starts in its own voice. Voice changes preserve the model, permissions and turn count.
 
 ## How a question becomes speech
@@ -31,7 +33,7 @@ The private control interface is separate from the public speech API. No public 
 
 ## Call evidence
 
-A Chrome extension reports heartbeat, version, visible call controls, timer and available WebRTC audio statistics. The desktop detector checks accessibility and can read the onscreen timer. The controller verifies the dialed number and checks virtual audio routing separately. A connected peer can carry ringback. A connected timer can also indicate voicemail. Neither identifies the listener. getCallDiagnostics reports timestamped checks, detector disagreement, greeting dispatch, playback, incoming speech activity and local levels. runPhoneDiagnostics tests individual stages without dialing. startPhoneCall accepts an explicitly authorized test destination.
+A Chrome extension reports heartbeat, version, visible call controls, timer and available WebRTC audio statistics. The desktop detector checks accessibility and can read the onscreen timer. The controller verifies the dialed number and checks virtual audio routing separately. A connected peer can carry ringback. A connected timer can also indicate voicemail. Neither identifies the listener. getCallDiagnostics reports timestamped checks, detector disagreement, greeting dispatch, playback, incoming speech activity and local levels. runPhoneDiagnostics tests individual stages without dialing. Legacy automatic initiation is restricted. Keep provider initiation manual.
 
 ## Persistent owner context
 

@@ -1,0 +1,22 @@
+{
+  "application": "0.1.0a2",
+  "statusService": "0.1a1",
+  "desktop": "0.1a1",
+  "cli": "0.1a1",
+  "extension": "1.2.0",
+  "simulationSchema": "1",
+  "simulation": "0.1",
+  "database": 1,
+  "documentation": "2026.12.21",
+  "dependencies": {
+    "python": "3.10",
+    "stdlib": [
+      "sqlite3",
+      "tkinter"
+    ],
+    "optional": [
+      "espeak",
+      "Chrome MV3"
+    ]
+  }
+}

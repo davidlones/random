@@ -1,0 +1,9 @@
+[Unit]
+Description=SOL Early offline rehearsal status
+[Service]
+ExecStart=@ROOT@/sol-early service
+UMask=0077
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX
+[Install]
+WantedBy=default.target

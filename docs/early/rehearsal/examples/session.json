@@ -1,0 +1,34 @@
+{
+  "provider": "simulation",
+  "contacts": {
+    "river": "reserved-example"
+  },
+  "frames": [
+    {
+      "phase": "ringing"
+    },
+    {
+      "speech": "hello",
+      "silence": 1.2
+    }
+  ],
+  "transcript": [
+    "Simulated greeting",
+    "Meeting entrance change requested",
+    "Decision pending"
+  ],
+  "pending": "Confirm the meeting entrance. No change has been accepted.",
+  "voicemail": [
+    {
+      "speech": "leave a message",
+      "toneMs": 200,
+      "silence": 0.2
+    }
+  ],
+  "receipt": {
+    "generated": true,
+    "playbackComplete": false,
+    "transmissionVerified": false,
+    "storageConfirmed": null
+  }
+}

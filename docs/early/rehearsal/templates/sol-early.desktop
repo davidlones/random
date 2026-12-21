@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SOL Early Rehearsal
+Exec=@ROOT@/sol-early desktop
+Icon=audio-headset
+Terminal=false
+Categories=Accessibility;Utility;
