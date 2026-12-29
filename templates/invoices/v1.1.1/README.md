@@ -1,0 +1,6 @@
+# SOL-37 invoice 1.1.1 — direct navigation
+Supersedes the v1.1.0 redirect proposal. Do not deploy its redirect or hybrid template.
+
+Email.html is the unaddressed Gmail body. Its one donation link goes directly to the supplied PayPal URL. Gmail cannot reliably execute a second JSON request. The only other link opens SOL-37 Services.
+
+Web.html and donate.js are a separate browser implementation. Serve together on https://sol.system42.one with same-origin scripts and connections allowed. Do not publish populated invoices. This is source, not a production deployment. A trusted click starts one keepalive POST to the existing public /unified-clock/esp/api/messages endpoint. Default navigation goes directly to PayPal, even if JavaScript is disabled or the request fails. No redirect, separate logging server, cookies, personal identifiers or transaction matching. Existing SOL logging, deduplication and device limits apply. The public service sees the browser request. No payment or LCD delivery is inferred. Test on the live origin with permission and check the public receipt/history and physical screen independently.
