@@ -1,0 +1,11 @@
+--- a/local_file_share.py
++++ b/local_file_share.py
+@@ -873,6 +873,8 @@
+         site_metrics = Gtk.LinkButton(uri='https://sol.system42.one/site-metrics.html', label='Open SOL-37 Activity Analytics')
+         metrics_box.pack_start(site_metrics, False, False, 0)
+         tabs.append_page(metrics_box, Gtk.Label(label='Historical analytics'))
++        import invoice_panel
++        invoice_panel.mount(tabs)
+         self.analytics_label = Gtk.Label(xalign=0)
+         self.analytics_label.set_line_wrap(True)
+         outer.pack_start(self.analytics_label, False, False, 0)

@@ -1,0 +1,112 @@
+dialog.sol-invoice {
+  --navy: #16334b;
+  --teal: #096458;
+  --line: #cbdadc;
+  box-sizing: border-box;
+  width: min(68rem, 96vw);
+  height: min(55rem, 94vh);
+  height: min(55rem, 94dvh);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  color-scheme: light;
+  color: var(--navy);
+  background: #f1f6f7;
+  font: 1rem/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  box-shadow: 0 24px 90px #061f3159;
+}
+dialog.sol-invoice[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+dialog.sol-invoice::backdrop { background: #071f32b8; }
+.sol-invoice * { box-sizing: border-box; min-width: 0; }
+.sol-invoice :is(h2,h3,p,dl,dd) { margin: 0; color: inherit; }
+.sol-invoice :is(header,.si-actions) { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.sol-invoice header { background: var(--navy); color: white; padding: 1rem 1.25rem; }
+.sol-invoice h2 { flex: 1; font: bold 1.55rem/1.2 Georgia, serif; }
+.sol-invoice :is(h3,legend) { color: var(--navy); font: 700 1.1rem/1.35 system-ui, sans-serif; }
+.sol-invoice legend { padding: 0 .35rem; }
+.sol-invoice :is(button,a) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: .6rem .95rem;
+  border: 1px solid #acbfc6;
+  border-radius: 8px;
+  background: white;
+  color: var(--navy);
+  font: 650 .94rem/1.3 system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+.sol-invoice header button { background: transparent; color: white; border-color: #89a7b8; }
+.sol-invoice button.si-primary { background: var(--teal); color: white; border-color: var(--teal); }
+.sol-invoice header button.si-primary { background: #b8f0df; color: #073e38; border-color: transparent; }
+.sol-invoice button.si-danger { color: #9f2837; border-color: #dfb0b6; }
+.sol-invoice :is(button:enabled,a):hover { box-shadow: inset 0 0 0 2px currentColor; }
+.sol-invoice button:disabled { opacity: .52; cursor: default; }
+.sol-invoice :focus-visible { outline: 3px solid #147bca; outline-offset: 2px; }
+.sol-invoice header :focus-visible { outline-color: #ffd891; }
+.sol-invoice .si-status { background: #d9f2ea; color: #074f46; font-weight: 600; max-height: 20vh; overflow: auto; }
+.sol-invoice .si-status:not(:empty) { padding: .6rem 1.25rem; }
+.sol-invoice .si-error { background: #ffebed; color: #912536; }
+.sol-invoice .si-body { overflow: auto; overscroll-behavior: contain; padding: 1.25rem; }
+.sol-invoice [inert] { opacity: .65; }
+.sol-invoice [inert] [data-invoice-action="retry"] { display: none; }
+.sol-invoice .si-stack { display: grid; gap: 1rem; align-content: start; }
+.sol-invoice .si-note { border-left: 4px solid var(--teal); padding: .75rem 1rem; background: #e0f1ec; }
+.sol-invoice :is(article,fieldset,.si-preview > .si-stack) {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.sol-invoice .si-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
+.sol-invoice .si-wide { grid-column: 1 / -1; }
+.sol-invoice .si-item { grid-template-columns: 2fr 1.3fr 1fr 1fr 1fr auto; align-items: end; }
+.sol-invoice .si-item label:nth-of-type(2) { grid-row: 2; }
+.sol-invoice label { display: grid; gap: .3rem; font: 600 .89rem/1.35 system-ui, sans-serif; }
+.sol-invoice :is(input,textarea,select) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 7px;
+  border: 1px solid #91aab4;
+  padding: .55rem .7rem;
+  font: 400 1rem/1.4 system-ui, sans-serif;
+  background: white;
+  color: #152f41;
+}
+.sol-invoice textarea { min-height: 5rem; resize: vertical; }
+.sol-invoice input:read-only { background: #f1f6f7; }
+.sol-invoice .si-preview { display: grid; grid-template-columns: 1fr minmax(17rem, 31%); gap: 1rem; height: 100%; }
+.sol-invoice iframe { width: 100%; height: 100%; min-height: 22rem; border: 1px solid var(--line); background: white; }
+.sol-invoice .si-preview > .si-stack { align-self: start; }
+.sol-invoice dl { display: grid; grid-template-columns: auto 1fr; font-variant-numeric: tabular-nums; }
+.sol-invoice :is(dt,dd) { padding: .4rem; border-bottom: 1px solid var(--line); }
+.sol-invoice dd { text-align: right; font-weight: bold; }
+.sol-invoice dl > :nth-last-child(-n+2) { background: var(--teal); color: white; font-weight: bold; }
+
+@media (max-width: 52rem) {
+  .sol-invoice .si-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sol-invoice .si-preview { grid-template-columns: 1fr; height: auto; }
+  .sol-invoice iframe { height: 60vh; height: 60dvh; min-height: 16rem; }
+}
+@media (max-width: 38rem) {
+  dialog.sol-invoice { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
+  .sol-invoice :is(header,.si-body) { padding: .75rem; }
+  .sol-invoice header .si-actions { order: 1; width: 100%; }
+  .sol-invoice header .si-actions:empty { display: none; }
+  .sol-invoice header .si-actions button { flex: 1; padding-inline: .35rem; }
+  .sol-invoice .si-grid:not(.si-item) { grid-template-columns: 1fr; }
+  .sol-invoice .si-item label:nth-of-type(2) { grid-row: auto; }
+  .sol-invoice .si-item label:first-of-type { grid-column: 1 / -1; }
+  .sol-invoice .si-body { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+}

@@ -1,0 +1,64 @@
+--- a/index.html
++++ b/index.html
+@@ -1502,6 +1502,7 @@
+       .tour-card { font-size: .92rem; }
+     }
+   </style>
++  <link rel="stylesheet" href="/services/desk/invoice-editor.css?v=130">
+ </head>
+ <body data-theme="dark">
+   <div class="wrap shell">
+@@ -1529,6 +1530,7 @@
+         <a class="button" href="/services/desk/README.md" target="_blank" rel="noopener" data-compact-label="README">System README</a>
+         <a class="button" href="/services" data-compact-label="Public">Public page</a>
+         <button class="button" id="qr-login-show" type="button" data-compact-label="Sign in" hidden>Sign in another computer</button>
++        <button class="button" id="invoice-shares" type="button" data-compact-label="Invoices" hidden>Invoice shares</button>
+         <button class="button" id="manage-associates" type="button" data-compact-label="People" hidden>Associates</button>
+         <a class="button" id="sol-owner-authorization" href="https://sol.system42.one/api/service-requests/admin/browser-session/sol-home/owner-codes" target="_blank" rel="noreferrer" data-compact-label="ChatGPT" hidden>Authorize ChatGPT</a>
+         <button class="button primary" id="refresh-all" type="button" data-compact-label="Refresh">Refresh queue</button>
+@@ -1877,6 +1879,7 @@
+   <link rel="stylesheet" href="/services/desk/angel-monitor.css?v=20261222-panel">
+   <script src="/services/desk/sol-overview.js?v=20261222"></script>
+   <script src="/services/desk/angel-monitor.js?v=20261222-panel"></script>
++  <script src="/services/desk/invoice-editor.js?v=130"></script>
+   <script src="/services/desk/transition-dashboard.js?v=20261222-timeline"></script>
+   <script src="/services/desk/household-action.js?v=20261022-household-loop"></script>
+   <script src="/services/desk/sale-prep-card.js?v=20261222-timeline"></script>
+@@ -2762,6 +2765,9 @@
+       const candidateGuest = isCandidateGuest();
+       deskModes.hidden = guest;
+       showIt.hidden = guest;
++      const invoiceOwner = state.principal?.role === "owner" && !DISPLAY_MODE;
++      document.getElementById("invoice-shares").hidden = !invoiceOwner;
++      if (!invoiceOwner) window.SolInvoice?.close();
+       manageAssociates.hidden = state.principal?.role !== "owner";
+       document.getElementById("sol-owner-authorization").hidden = DISPLAY_MODE || state.principal?.role !== "owner";
+       const qrLoginShow = document.getElementById('qr-login-show');
+@@ -4751,10 +4757,14 @@
+       detailTitle.textContent = request.requestId;
+       detailCaption.textContent = `${request.fullName} · ${request.serviceCategory} · ${request.serviceLocation}`;
+       quickLinks.innerHTML = `
++        ${!DISPLAY_MODE && state.principal?.role === 'owner' ? '<button class="button primary" type="button" data-create-invoice>Create invoice</button>' : ''}
+         <button class="button primary" type="button" data-clock-ticket="${escapeHtml(request.requestId)}">Clock ticket</button>
+         ${request.email ? `<a class="button ghost-light" href="mailto:${encodeURIComponent(request.email)}?subject=${encodeURIComponent(`Re: ${request.requestId}`)}">Email</a>` : ""}
+         ${request.phone ? `<a class="button ghost-light" href="${request.contactPreference === "Text" ? "sms" : "tel"}:${encodeURIComponent(request.phone)}">${request.contactPreference === "Text" ? "Text" : "Call"}</a>` : ""}
+       `;
++      quickLinks.querySelector("[data-create-invoice]")?.addEventListener("click", () => {
++        if (state.principal?.role === "owner" && !DISPLAY_MODE) SolInvoice.open(request, apiFetch);
++      });
+       quickLinks.querySelector("[data-clock-ticket]").addEventListener("click", () => openClockFor("service_request", request.requestId));
+       detailPanel.innerHTML = `
+         <div class="detail-grid">
+@@ -5319,7 +5329,12 @@
+     document.querySelectorAll("[data-ops-view]").forEach(button => button.addEventListener("click", () => showOperationsPanel(button.dataset.opsView)));
+     document.getElementById("save-button").addEventListener("click", saveCurrentRequest);
+     document.getElementById("reload-button").addEventListener("click", () => state.selectedRequestId && loadRequest(state.selectedRequestId, false).catch(() => {}));
++    document.getElementById("invoice-shares").addEventListener("click", () => {
++      if (state.principal?.role === "owner" && !DISPLAY_MODE) SolInvoice.manage(apiFetch);
++    });
+     function finishDeskLogout() {
++      window.SolInvoice?.close();
++      document.getElementById("invoice-shares").hidden = true;
+       HouseholdFieldReport.destroy();
+       const ledgerFrame = document.getElementById('sol-ledger-frame');
+       ledgerFrame.removeAttribute('src');
